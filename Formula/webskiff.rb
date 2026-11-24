@@ -1,9 +1,9 @@
 class Webskiff < Formula
   desc "Keyboard-first Chromium browser for your terminal"
   homepage "https://github.com/engineersamuel/webskiff"
-  url "https://github.com/engineersamuel/webskiff/archive/05f274b1ff5bb217befd0913617f28c1fe7da292.tar.gz"
-  version "0.9.2"
-  sha256 "26b601da2417e1a48f930921adee14e1c830a4e25c4d9309bacaff954effacc1"
+  url "https://github.com/engineersamuel/webskiff/archive/6a2d6e4c3b4f72a5ebf261c6fb364ae8eefa9611.tar.gz"
+  version "0.9.3"
+  sha256 "eddfd661432e6275c89ee8dc9646c12a4dd104faf88764a4e16eeb776df239b6"
   license "MIT"
 
   depends_on "rust" => :build
@@ -25,7 +25,7 @@ class Webskiff < Formula
       (buildpath/"engine").install Dir["*"]
     end
     ENV["ZEBKIT_DIR"] = (buildpath/"engine").to_s
-    ENV["WEBSKIFF_BUILD_COMMIT"] = "05f274b1ff5bb217befd0913617f28c1fe7da292"
+    ENV["WEBSKIFF_BUILD_COMMIT"] = "6a2d6e4c3b4f72a5ebf261c6fb364ae8eefa9611"
     ENV["CARGO_HTTP_USER_AGENT"] = "OpenAI File Downloader, XaiImageApiFetch/1.0"
     system "cargo", "install", *std_cargo_args(root: libexec), "--bin", "webskiff"
     # Cargo's build-script layout can change; install the verified resource directly.
